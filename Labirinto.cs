@@ -1,16 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace Jogo
 {
+
+
     internal class Labirinto
     {
-        public char[,] labi;
-        public int pastilha;
-        public int parede;
+        private char[,] labi;
+        private int pastilha;
+        private int parede;
 
         public Labirinto(int linha, int coluna, int p, int par)
         {
@@ -24,7 +27,7 @@ namespace Jogo
             {
                 for (int j = 0; j < labi.GetLength(1); j++)
                 {
-                    if (i == 0 || i == labi.GetLength(0) || j == 0 || j == labi.GetLength(1))
+                    if (i == 0 || i == labi.GetLength(0) - 1 || j == 0 || j == labi.GetLength(1) - 1)
                     {
                         labi[i, j] = '#';
 
@@ -41,7 +44,7 @@ namespace Jogo
                 for (int j = 0; j < labi.GetLength(1); j++)
                 {
                     int linha = r.Next(0, labi.GetLength(0));
-                    int coluna = r.Next(0, labi.GetLength(0));
+                    int coluna = r.Next(0, labi.GetLength(1));
                     if (labi[linha, coluna] == ' ')
                     {
                         labi[linha, coluna] = '.';
@@ -63,14 +66,22 @@ namespace Jogo
             }
         }
 
-        public void ImprimirLabirinto(char[,] labirinto)
+        public void ImprimirLabirinto(int linhaPac, int colunaPac)
         {
-            for(int i = 0;i < labirinto.GetLength(0); i++)
+            for (int i = 0; i < labi.GetLength(0); i++)
             {
-                for(int j = 0;j < labirinto.GetLength(1); j++)
+                for (int j = 0; j < labi.GetLength(1); j++)
                 {
-                    Console.WriteLine(labirinto[i, j]);
+                    if (i == linhaPac && j == colunaPac)
+                    {
+                        Console.Write('C');
+                    }
+                    else
+                    {
+                        Console.Write(labi[i, j]);
+                    }
                 }
+                Console.WriteLine();
             }
 
         }
@@ -95,5 +106,7 @@ namespace Jogo
             }
             return tp = true;
         }
+
     }
 }
+

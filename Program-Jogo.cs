@@ -14,13 +14,89 @@ namespace Jogo
             string nome;
             int linha = 20, coluna = 30, pastilha = 0, parede = 0;
 
-            Console.WriteLine("Nome do Jogador: ");
-            nome = Console.ReadLine();
+           
 
-            Jogador j1 = new Jogador(nome);
-            
+
+
+            //Console.WriteLine("Nome do Jogador: ");
+            //nome = Console.ReadLine();
+
+            //Jogador j1 = new Jogador(nome);
+
             Labirinto l1 = new Labirinto(linha, coluna, pastilha, parede);
-            
+
+            Random nu = new Random();
+
+            l1.GerarLabirinto(nu);
+
+
+            Personagem pacman = new Personagem(5, 5);
+
+            ConsoleKey direcao = ConsoleKey.RightArrow;
+
+            while (true)
+            {
+                if (Console.KeyAvailable)
+                {
+                    ConsoleKeyInfo tecla = Console.ReadKey(true);
+
+                    switch (tecla.Key)
+                    {
+                        case ConsoleKey.UpArrow:
+                            direcao = ConsoleKey.UpArrow;
+                            break;
+
+                        case ConsoleKey.DownArrow:
+                            direcao = ConsoleKey.DownArrow;
+                            break;
+
+                        case ConsoleKey.RightArrow:
+                            direcao = ConsoleKey.RightArrow;
+                            break;
+
+                        case ConsoleKey.LeftArrow:
+                            direcao = ConsoleKey.LeftArrow;
+                            break;
+
+                        case ConsoleKey.Escape:
+                            return;
+                    }
+                }
+
+                switch (direcao)
+                {
+                    case ConsoleKey.UpArrow:
+                        pacman.AndarParaCima();
+                        break;
+
+                    case ConsoleKey.DownArrow:
+                        pacman.AndarParaBaixo();
+                        break;
+
+                    case ConsoleKey.RightArrow:
+                        pacman.AndarParadireita();
+                        break;
+
+                    case ConsoleKey.LeftArrow:
+                        pacman.AndarParaesquerda();
+                        break;
+                }
+
+                Console.Clear();
+
+                l1.ImprimirLabirinto(pacman.linha1, pacman.coluna1);
+                
+
+
+                Console.WriteLine("Use as setas para mudar a direção.");
+                Console.WriteLine("ESC para sair.");
+
+                Console.WriteLine("Linha: " + pacman.linha1);
+                Console.WriteLine("Coluna: " + pacman.coluna1);
+
+                System.Threading.Thread.Sleep(300);
+            }
+
         }
-    }
+    } 
 }
