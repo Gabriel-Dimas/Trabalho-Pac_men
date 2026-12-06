@@ -109,7 +109,7 @@ namespace Jogo
 
          public bool VerificarColisao(int x)
          {
-             return tabuleiro[y, x] == "#";
+             return labi[y, x] == "#";
          }
 
     }
