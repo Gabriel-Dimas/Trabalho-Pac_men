@@ -14,18 +14,21 @@ namespace Jogo
             string nome;
             int linha = 20, coluna = 30, pastilha = 0, parede = 0;
 
-            //Console.WriteLine("Nome do Jogador: ");
-            //nome = Console.ReadLine();
+            Jogador jogador = Arquivo.Salvamento();
 
-            Jogador j1 = new Jogador(nome);
+            if (jogador == null)
+            {
+                Console.WriteLine("Nome: ");
+                jogador = new Jogador(Console.ReadLine());
+                Arquivo.RegistrarPontuacao(jogador);
+            }
+
+            jogador.Pontos += 10;
+            Arquivo.RegistrarPontuacao(jogador);
 
             Labirinto l1 = new Labirinto(linha, coluna, pastilha, parede);
-
             Random nu = new Random();
-
             l1.GerarLabirinto(nu);
-
-
             Personagem pacman = new Personagem(5, 5);
 
             ConsoleKey direcao = ConsoleKey.RightArrow;
