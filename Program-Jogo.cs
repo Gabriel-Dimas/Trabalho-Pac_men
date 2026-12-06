@@ -83,6 +83,16 @@ namespace Jogo
 
                 Console.Clear();
 
+                if (tabuleiro.VerificarColisao(l1.parede))
+                {
+                    Console.Clear();
+                    Console.WriteLine("Você perdeu!");
+                    Console.WriteLine(jogador.Nome);
+                    Console.WriteLine(jogador.Pontos);
+                    Console.ReadLine();
+                    break;
+                }
+
                 l1.ImprimirLabirinto(pacman.linha1, pacman.coluna1);
                 
 
