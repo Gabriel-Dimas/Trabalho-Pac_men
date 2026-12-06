@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.Emit;
 using System.Text;
+using System.Threading.Channels;
 using System.Threading.Tasks;
 
 namespace Jogo
@@ -107,9 +108,10 @@ namespace Jogo
             return tp = true;
         }
 
-         public bool VerificarColisao(char x)
+         public bool VerificarColisao(int x, int y)
          {
-             return labi[y, x] == "#";
+             
+            return labi[y, x] == '#';
          }
 
     }
