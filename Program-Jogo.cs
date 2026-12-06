@@ -64,6 +64,9 @@ namespace Jogo
                     }
                 }
 
+                int linhaAntes = pacman.linha1;
+                int colunaAntes = pacman.coluna1;
+
                 switch (direcao)
                 {
                     case ConsoleKey.UpArrow:
@@ -87,17 +90,16 @@ namespace Jogo
 
                 if (l1.VerificarColisao(pacman.linha1, pacman.coluna1))
                 {
-                    Console.Clear();
-                    Console.WriteLine("Você perdeu!");
-                    Console.WriteLine(jogador.Nome);
-                    Console.WriteLine(jogador.Pontos);
-                    Console.ReadLine();
-                    break;
+                    pacman.linha1 = linhaAntes;
+                    pacman.coluna1 = colunaAntes;
+                }
+                else
+                {
+                    Console.Beep();
                 }
 
                 if (l1.ComerPastilha(pacman.linha1, pacman.coluna1))
                 {
-                    Console.Beep();
                     pontos += 10;
                 }
 
