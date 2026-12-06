@@ -107,6 +107,11 @@ namespace Jogo
             return tp = true;
         }
 
+         public bool VerificarColisao(int x, int y)
+         {
+             return tabuleiro[y, x] == "#";
+         }
+
     }
 }
 
