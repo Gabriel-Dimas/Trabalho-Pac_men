@@ -108,9 +108,13 @@ namespace Jogo
         }
 
          public bool VerificarColisao(char x)
-         {
-             return labi[y, x] == "#";
-         }
+        {
+            return labi[y, x] == "#";
+        }
+        public bool Comer(int pastilha)
+        {
+            return (linha == comidal && coluna == comidac);
+        }
 
     }
 }
