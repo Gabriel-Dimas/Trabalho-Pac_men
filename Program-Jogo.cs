@@ -14,14 +14,10 @@ namespace Jogo
             string nome;
             int linha = 20, coluna = 30, pastilha = 0, parede = 0;
 
-           
-
-
-
             //Console.WriteLine("Nome do Jogador: ");
             //nome = Console.ReadLine();
 
-            //Jogador j1 = new Jogador(nome);
+            Jogador j1 = new Jogador(nome);
 
             Labirinto l1 = new Labirinto(linha, coluna, pastilha, parede);
 
