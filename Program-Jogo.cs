@@ -83,7 +83,7 @@ namespace Jogo
 
                 Console.Clear();
 
-                if (tabuleiro.VerificarColisao(l1.parede))
+                if (l1.VerificarColisao(l1.parede))
                 {
                     Console.Clear();
                     Console.WriteLine("Você perdeu!");
