@@ -33,6 +33,8 @@ namespace Jogo
 
             ConsoleKey direcao = ConsoleKey.RightArrow;
 
+            int pontos = 0;
+
             while (true)
             {
                 if (Console.KeyAvailable)
@@ -83,7 +85,7 @@ namespace Jogo
 
                 Console.Clear();
 
-                if (l1.VerificarColisao(l1.parede))
+                if (l1.VerificarColisao(pacman.linha1, pacman.coluna1))
                 {
                     Console.Clear();
                     Console.WriteLine("Você perdeu!");
@@ -93,18 +95,25 @@ namespace Jogo
                     break;
                 }
 
+                if (l1.ComerPastilha(pacman.linha1, pacman.coluna1))
+                {
+                    Console.Beep();
+                    pontos += 10;
+                }
+
                 l1.ImprimirLabirinto(pacman.linha1, pacman.coluna1);
-                
 
-
+                Console.WriteLine("Pontos: " + pontos);
                 Console.WriteLine("Use as setas para mudar a direção.");
                 Console.WriteLine("ESC para sair.");
 
                 Console.WriteLine("Linha: " + pacman.linha1);
                 Console.WriteLine("Coluna: " + pacman.coluna1);
+                
 
-                System.Threading.Thread.Sleep(300);
+                System.Threading.Thread.Sleep(600);
             }
+              pontos = 0;
 
         }
     } 

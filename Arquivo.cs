@@ -1,33 +1,38 @@
-internal class Arquivo
+using System.IO;
+
+namespace Jogo
 {
-    private static string arquivo = "scores.txt";
-
-    public static void RegistrarPontuacao(Jogador jogador)
+    internal class Arquivo
     {
-        using (StreamWriter sw = new StreamWriter(arquivo))
+        private static string arquivo = "scores.txt";
+
+        public static void RegistrarPontuacao(Jogador jogador)
         {
-            sw.WriteLine(jogador.Nome);
-            sw.WriteLine(jogador.Pontos);
+            using (StreamWriter sw = new StreamWriter(arquivo))
+            {
+                sw.WriteLine(jogador.Nome);
+                sw.WriteLine(jogador.Pontos);
+            }
+
         }
 
-    }
-
-    public static Jogador Salvamento()
-    {
-        if (!File.Exists(arquivo))
+        public static Jogador Salvamento()
         {
-            return null;
+            if (!File.Exists(arquivo))
+            {
+                return null;
+            }
+
+            string[] informacoes = File.ReadAllLines(arquivo);
+
+            string nome = informacoes[0];
+            int pontos = int.Parse(informacoes[1]);
+
+            Jogador jogador = new Jogador(nome);
+            jogador.Pontos = pontos;
+
+            return jogador;
+
         }
-
-        string[] informacoes = File.ReadAllLines(arquivo);
-
-        string nome = informacoes[0];
-        int pontos = int.Parse(informacoes[1]);
-
-        Jogador jogador = new Jogador(nome);
-        jogador.Pontos = pontos;
-
-        return jogador;
-
     }
 }

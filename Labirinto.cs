@@ -108,12 +108,25 @@ namespace Jogo
             return tp = true;
         }
 
-         public bool VerificarColisao(int x, int y)
+         public bool VerificarColisao(int linha, int coluna)
          {
              
-            return labi[y, x] == '#';
+            return labi[linha, coluna] == '#';
          }
 
+        public bool ComerPastilha(int linha, int coluna)
+        {
+            if (labi[linha, coluna] == '.')
+            {
+                labi[linha, coluna] = ' ';
+                return true;
+                    
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }
 
