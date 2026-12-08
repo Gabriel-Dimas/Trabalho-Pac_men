@@ -40,28 +40,26 @@ namespace Jogo
 
                 }
             }
-            for (int i = 0; i < labi.GetLength(0); i++)
+            int paredes = 0;
+            while (paredes < parede)
             {
-                for (int j = 0; j < labi.GetLength(1); j++)
+                int linha = r.Next(1, labi.GetLength(0) - 1);
+                int coluna = r.Next(1, labi.GetLength(1) - 1);
+                if (labi[linha, coluna] == ' ' && !(linha == 1 && coluna == 1))
                 {
-                    int linha = r.Next(0, labi.GetLength(0));
-                    int coluna = r.Next(0, labi.GetLength(1));
-                    if (labi[linha, coluna] == ' ')
-                    {
-                        labi[linha, coluna] = '.';
-                    }
+                    labi[linha, coluna] = '#';
+                    paredes++;
                 }
-
             }
+            pastilha = 0;
             for (int i = 0; i < labi.GetLength(0); i++)
             {
                 for (int j = 0; j < labi.GetLength(1); j++)
                 {
-                    int linha = r.Next(0, labi.GetLength(0));
-                    int coluna = r.Next(0, labi.GetLength(1));
-                    if (labi[linha, coluna] == ' ')
+                    if (labi[i, j] == ' ')
                     {
-                        labi[linha, coluna] = '#';
+                        labi[i, j] = '.';
+                        pastilha++;
                     }
                 }
             }

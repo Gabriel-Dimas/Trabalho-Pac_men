@@ -22,19 +22,10 @@ namespace Jogo
 
         static void Main(string[] args)
         {
-            int linha = 20, coluna = 30, pastilha = 0, parede = 0;
+            int linha = 20, coluna = 30, pastilha = 0, parede = 90;
 
-            Jogador jogador = Arquivo.Salvamento();
-
-            if (jogador == null)
-            {
-                Console.WriteLine("Nome: ");
-                jogador = new Jogador(Console.ReadLine());
-                Arquivo.RegistrarPontuacao(jogador);
-            }
-
-            jogador.Pontos += 10;
-            Arquivo.RegistrarPontuacao(jogador);
+            Console.WriteLine("Nome: ");
+            Jogador jogador = new Jogador(Console.ReadLine());
 
             Labirinto l1 = new Labirinto(linha, coluna, pastilha, parede);
             Random nu = new Random();
