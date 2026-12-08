@@ -115,7 +115,7 @@ namespace Jogo
                 int nl = linha + dl;                        // linha da casa vizinha
                 int nc = coluna + dc;                       // coluna da casa vizinha
 
-                if (!PodeAndar(nl, nc, l)) continue;        // ignora vizinhas inválidas
+                if (PodeAndar(nl, nc, l)) continue;        // ignora vizinhas inválidas
 
                 // Distância real (andando pelo labirinto) da vizinha até o Pac-Man.
                 int dist = Distancia(nl, nc, pacLinha, pacColuna, l);
