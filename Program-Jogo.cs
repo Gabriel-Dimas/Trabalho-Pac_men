@@ -32,9 +32,9 @@ namespace Jogo
             Personagem pacman = new Personagem(1, 1);
 
             Fantasma[] fantasmas = new Fantasma[3];
-            fantasmas[0] = new Fantasma(nu, 'F', ConsoleColor.Red, TipoFantasma.Curto, l1, linha, coluna, pacman);
-            fantasmas[1] = new Fantasma(nu, 'F', ConsoleColor.Cyan, TipoFantasma.Longo, l1, linha, coluna, pacman);
-            fantasmas[2] = new Fantasma(nu, 'F', ConsoleColor.Magenta, TipoFantasma.Imitador, l1, linha, coluna, pacman);
+            fantasmas[0] = new Fantasma(nu, 'F', ConsoleColor.Red, "curto", l1, linha, coluna, pacman);
+            fantasmas[1] = new Fantasma(nu, 'F', ConsoleColor.Cyan, "longo", l1, linha, coluna, pacman);
+            fantasmas[2] = new Fantasma(nu, 'F', ConsoleColor.Magenta, "imitador", l1, linha, coluna, pacman);
 
             ConsoleKey direcao = ConsoleKey.RightArrow;
 
