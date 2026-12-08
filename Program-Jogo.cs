@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -108,7 +107,14 @@ namespace Jogo
                     pontos += 10;
                 }
 
-                bool morreu = fantasmas.Any(f => f.Linha == pacman.linha1 && f.Coluna == pacman.coluna1);
+                bool morreu = false;
+                for (int i = 0; i < fantasmas.Length; i++)
+                {
+                    if (fantasmas[i].Linha == pacman.linha1 && fantasmas[i].Coluna == pacman.coluna1)
+                    {
+                        morreu = true;
+                    }
+                }
 
                 if (!morreu)
                 {
@@ -118,7 +124,13 @@ namespace Jogo
                         char d = f.EscolherDirecao(pacman, dirPac, l1);
                         f.Mover(d, l1);
                     }
-                    morreu = fantasmas.Any(f => f.Linha == pacman.linha1 && f.Coluna == pacman.coluna1);
+                    for (int i = 0; i < fantasmas.Length; i++)
+                    {
+                        if (fantasmas[i].Linha == pacman.linha1 && fantasmas[i].Coluna == pacman.coluna1)
+                        {
+                            morreu = true;
+                        }
+                    }
                 }
 
                 l1.ImprimirLabirinto(pacman.linha1, pacman.coluna1);
