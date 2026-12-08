@@ -79,37 +79,30 @@ namespace Jogo
                     }
                     else
                     {
-                        // escolhe a cor conforme o que tem na casa
-                        if (labi[i, j] == '#') Console.ForegroundColor = ConsoleColor.Blue;        // paredes
-                        else if (labi[i, j] == '.') Console.ForegroundColor = ConsoleColor.White;  // pastilhas
+                       
+                        if (labi[i, j] == '#') Console.ForegroundColor = ConsoleColor.Blue;        
+                        else if (labi[i, j] == '.') Console.ForegroundColor = ConsoleColor.White;  
 
-                        Console.Write(labi[i, j]);   // escreve UMA vez só
-                        Console.ResetColor();        // volta à cor padrão
+                        Console.Write(labi[i, j]);   
+                        Console.ResetColor();      
                     }
                 }
                 Console.WriteLine();
             }
         }
-        private bool TemPastilha(char[,] labirinto)
+        public bool TemPastilha()
         {
-            bool tp = false;
             for (int i = 0; i < labi.GetLength(0); i++)
             {
                 for (int j = 0; j < labi.GetLength(1); j++)
                 {
-
                     if (labi[i, j] == '.')
                     {
-                        return tp = true;
-                    }
-                    else
-                    {
-                        return tp;
+                        return true;
                     }
                 }
-
             }
-            return tp = true;
+            return false;
         }
 
          public bool VerificarColisao(int linha, int coluna)
