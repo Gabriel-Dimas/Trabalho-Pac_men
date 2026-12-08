@@ -8,6 +8,17 @@ namespace Jogo
 {
     internal class Program
     {
+        // adicionado: método novo que converte a seta do teclado na letra W/A/S/D que o Fantasma entende
+        static char ParaChar(ConsoleKey tecla)
+        {
+            switch (tecla)
+            {
+                case ConsoleKey.UpArrow: return 'W';
+                case ConsoleKey.DownArrow: return 'S';
+                case ConsoleKey.LeftArrow: return 'A';
+                default: return 'D';
+            }
+        }
 
         static void Main(string[] args)
         {
@@ -30,6 +41,15 @@ namespace Jogo
             Random nu = new Random();
             l1.GerarLabirinto(nu);
             Personagem pacman = new Personagem(5, 5);
+
+            // adicio nado: lista com os 3 fantasmas (curto, longo e imitador).
+            // O construtor recebe o tamanho do labirinto (linha, coluna) e o pacman
+            List<Fantasma> fantasmas = new List<Fantasma>
+            {
+                new Fantasma(nu, 'F', ConsoleColor.Red, TipoFantasma.Curto, l1, linha, coluna, pacman),
+                new Fantasma(nu, 'F', ConsoleColor.Cyan, TipoFantasma.Longo, l1, linha, coluna, pacman),
+                new Fantasma(nu, 'F', ConsoleColor.Magenta, TipoFantasma.Imitador, l1, linha, coluna, pacman)
+            };
 
             ConsoleKey direcao = ConsoleKey.RightArrow;
 
@@ -103,7 +123,31 @@ namespace Jogo
                     pontos += 10;
                 }
 
+                // adicionado no código: confere se o Pac-Man andou para cima de um fantasma
+                bool morreu = fantasmas.Any(f => f.Linha == pacman.linha1 && f.Coluna == pacman.coluna1);
+
+                // adicionado no código: cada fantasma escolhe a direção conforme o tipo e anda 1 casa
+                if (!morreu)
+                {
+                    char dirPac = ParaChar(direcao);
+                    foreach (Fantasma f in fantasmas)
+                    {
+                        char d = f.EscolherDirecao(pacman, dirPac, l1);
+                        f.Mover(d, l1);
+                    }
+                    // adicionado no código: confere se algum fantasma andou para cima do Pac-Man
+                    morreu = fantasmas.Any(f => f.Linha == pacman.linha1 && f.Coluna == pacman.coluna1);
+                }
+
                 l1.ImprimirLabirinto(pacman.linha1, pacman.coluna1);
+
+                // adicionado no código: desenha os fantasmas por cima do labirinto
+                foreach (Fantasma f in fantasmas)
+                {
+                    f.Desenhar();
+                }
+                // adicionado no código: volta o cursor para baixo do labirinto, para os textos não ficarem por cima dele
+                Console.SetCursorPosition(0, linha);
 
                 Console.WriteLine("Pontos: " + pontos);
                 Console.WriteLine("Use as setas para mudar a direção.");
@@ -111,12 +155,21 @@ namespace Jogo
 
                 Console.WriteLine("Linha: " + pacman.linha1);
                 Console.WriteLine("Coluna: " + pacman.coluna1);
-                
+
+                // adicionado no código: fim de jogo quando um fantasma pega o Pac-Man
+                if (morreu)
+                {
+                    Console.WriteLine("Um fantasma te pegou! Fim de jogo.");
+                    jogador.Pontos += pontos;                   // soma os pontos da partida ao jogador
+                    Arquivo.RegistrarPontuacao(jogador);        // salva a pontuação
+                    Console.WriteLine("Pressione qualquer tecla para sair.");
+                    Console.ReadKey(true);                      // segura a tela para dar tempo de ler a mensagem
+                    return;
+                }
 
                 System.Threading.Thread.Sleep(600);
             }
-              pontos = 0;
-
+            // removida a linha que nunca era executada
         }
-    } 
+    }
 }
