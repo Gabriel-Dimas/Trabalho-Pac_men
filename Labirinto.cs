@@ -75,7 +75,9 @@ namespace Jogo
                 {
                     if (i == linhaPac && j == colunaPac)
                     {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.Write('C');
+                        Console.ResetColor();
                     }
                     else
                     {

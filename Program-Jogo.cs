@@ -22,7 +22,6 @@ namespace Jogo
 
         static void Main(string[] args)
         {
-            string nome;
             int linha = 20, coluna = 30, pastilha = 0, parede = 0;
 
             Jogador jogador = Arquivo.Salvamento();
@@ -40,7 +39,7 @@ namespace Jogo
             Labirinto l1 = new Labirinto(linha, coluna, pastilha, parede);
             Random nu = new Random();
             l1.GerarLabirinto(nu);
-            Personagem pacman = new Personagem(5, 5);
+            Personagem pacman = new Personagem(1, 1);
 
             // adicio nado: lista com os 3 fantasmas (curto, longo e imitador).
             // O construtor recebe o tamanho do labirinto (linha, coluna) e o pacman
@@ -150,17 +149,15 @@ namespace Jogo
                 Console.SetCursorPosition(0, linha);
 
                 Console.WriteLine("Pontos: " + pontos);
-                Console.WriteLine("Use as setas para mudar a direção.");
-                Console.WriteLine("ESC para sair.");
 
-                Console.WriteLine("Linha: " + pacman.linha1);
-                Console.WriteLine("Coluna: " + pacman.coluna1);
 
                 // adicionado no código: fim de jogo quando um fantasma pega o Pac-Man
                 if (morreu)
                 {
+                    Console.Clear();
                     Console.WriteLine("Um fantasma te pegou! Fim de jogo.");
                     jogador.Pontos += pontos;                   // soma os pontos da partida ao jogador
+                    Console.WriteLine("Pontos: " + pontos);
                     Arquivo.RegistrarPontuacao(jogador);        // salva a pontuação
                     Console.WriteLine("Pressione qualquer tecla para sair.");
                     Console.ReadKey(true);                      // segura a tela para dar tempo de ler a mensagem
@@ -169,7 +166,6 @@ namespace Jogo
 
                 System.Threading.Thread.Sleep(600);
             }
-            // removida a linha que nunca era executada
         }
     }
 }
