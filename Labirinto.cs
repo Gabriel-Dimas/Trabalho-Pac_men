@@ -81,12 +81,16 @@ namespace Jogo
                     }
                     else
                     {
-                        Console.Write(labi[i, j]);
+                        // escolhe a cor conforme o que tem na casa
+                        if (labi[i, j] == '#') Console.ForegroundColor = ConsoleColor.Blue;        // paredes
+                        else if (labi[i, j] == '.') Console.ForegroundColor = ConsoleColor.White;  // pastilhas
+
+                        Console.Write(labi[i, j]);   // escreve UMA vez só
+                        Console.ResetColor();        // volta à cor padrão
                     }
                 }
                 Console.WriteLine();
             }
-
         }
         private bool TemPastilha(char[,] labirinto)
         {
