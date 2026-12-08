@@ -1,14 +1,9 @@
 using System;
-using System.Collections.Generic;
+// REMOVI: using System.Collections.Generic; (só era usado pela Queue, que já saiu)
 
 namespace Jogo
 {
-    internal enum TipoFantasma
-    {
-        Curto,    // Caminho mais curto
-        Longo,    // Caminho mais longo
-        Imitador  // imita os movimentos do Pac-Man
-    }
+    // REMOVI: o enum TipoFantasma inteiro (agora o tipo é um texto: "curto", "longo" ou "imitador")
 
     internal class Fantasma
     {
@@ -17,7 +12,7 @@ namespace Jogo
         private int coluna;
         public char caractere;
         public ConsoleColor cor;   // cor do fantasma
-        public TipoFantasma tipo;  // comportamento do fantasma
+        public string tipo;        // MODIFIQUEI: era TipoFantasma, agora é texto: "curto", "longo" ou "imitador"
 
         // "labi" é private no Labirinto, então guardamos o tamanho dele aqui
         private int totalLinhas;
@@ -27,7 +22,8 @@ namespace Jogo
         public int Linha { get { return linha; } }
         public int Coluna { get { return coluna; } }
 
-        public Fantasma(Random r, char caractere, ConsoleColor cor, TipoFantasma tipo,
+        // MODIFIQUEI: o parâmetro "tipo" agora é string
+        public Fantasma(Random r, char caractere, ConsoleColor cor, string tipo,
                         Labirinto l, int totalLinhas, int totalColunas, Personagem pacman)
         {
             this.caractere = caractere; // guarda o caractere
@@ -102,12 +98,13 @@ namespace Jogo
 
         public char EscolherDirecao(int pacLinha, int pacColuna, char ultimaDirecaoPacman, Labirinto l)
         {
+            // MODIFIQUEI: compara com texto em vez do enum
             // O Imitador simplesmente repete o último movimento do Pac-Man.
-            if (tipo == TipoFantasma.Imitador) return ultimaDirecaoPacman;
+            if (tipo == "imitador") return ultimaDirecaoPacman;
 
             char[] direcoes = { 'W', 'A', 'S', 'D' };   // as 4 direções possíveis
             char melhor = ' ';                           // melhor direção encontrada (' ' = nenhuma)
-            int melhorDist = (tipo == TipoFantasma.Curto) ? int.MaxValue : -1; // ponto de partida da comparação
+            int melhorDist = (tipo == "curto") ? int.MaxValue : -1; // MODIFIQUEI: ponto de partida da comparação
 
             foreach (char d in direcoes)
             {
@@ -121,8 +118,8 @@ namespace Jogo
                 int dist = Distancia(nl, nc, pacLinha, pacColuna, l);
                 if (dist < 0) continue;                     // -1 = sem caminho, ignora
 
-                // Curto escolhe a MENOR distância; Longo escolhe a MAIOR.
-                bool melhorou = (tipo == TipoFantasma.Curto) ? dist < melhorDist : dist > melhorDist;
+                // MODIFIQUEI: "curto" escolhe a MENOR distância; o outro (longo) escolhe a MAIOR.
+                bool melhorou = (tipo == "curto") ? dist < melhorDist : dist > melhorDist;
                 if (melhorou)
                 {
                     melhorDist = dist;                      // guarda a nova melhor distância
@@ -142,16 +139,26 @@ namespace Jogo
                 for (int j = 0; j < totalColunas; j++)
                     dist[i, j] = -1;                        // -1 = ainda não visitada
 
-            Queue<(int, int)> fila = new Queue<(int, int)>(); // fila do BFS
-            fila.Enqueue((l0, c0));                         // começa na origem
+            // fila feita com dois vetores (um para linhas, outro para colunas)
+            int tamanho = totalLinhas * totalColunas;
+            int[] filaLinha = new int[tamanho];             // linhas das casas a visitar
+            int[] filaColuna = new int[tamanho];            // colunas das casas a visitar
+            int inicio = 0;                                 // posição da próxima casa a ser visitada
+            int fim = 0;                                    // próxima posição livre para guardar uma casa
+
+            filaLinha[fim] = l0;                            // começa na origem
+            filaColuna[fim] = c0;
+            fim++;
             dist[l0, c0] = 0;                               // origem está a 0 passos dela mesma
 
             int[] dLin = { -1, 1, 0, 0 };                   // deslocamentos de linha (cima, baixo, esq, dir)
             int[] dCol = { 0, 0, -1, 1 };                   // deslocamentos de coluna
 
-            while (fila.Count > 0)
+            while (inicio < fim)                            // enquanto ainda sobrar casa para visitar
             {
-                (int cl, int cc) = fila.Dequeue();          // pega a próxima célula da fila
+                int cl = filaLinha[inicio];                 // linha da casa atual
+                int cc = filaColuna[inicio];                // coluna da casa atual
+                inicio++;                                   // passa para a próxima da fila
 
                 if (cl == l1 && cc == c1) return dist[cl, cc]; // chegou ao destino
 
@@ -164,11 +171,14 @@ namespace Jogo
                     if (dist[nl, nc] != -1) continue;       // já visitada
 
                     dist[nl, nc] = dist[cl, cc] + 1;        // um passo a mais que a atual
-                    fila.Enqueue((nl, nc));                 // entra na fila para ser explorada
+
+                    filaLinha[fim] = nl;                    // guarda a vizinha no final da fila
+                    filaColuna[fim] = nc;
+                    fim++;
                 }
             }
 
-            return -1;                                      // fila esgotou: sem caminho
+            return -1;                                      // acabaram as casas: sem caminho
         }
     }
-}
+}                                                 // fecha o namespace Jogo
