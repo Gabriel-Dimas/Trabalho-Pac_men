@@ -32,7 +32,7 @@ namespace Jogo
                 this.coluna = r.Next(1, totalColunas - 1);
             }
             while (l.VerificarColisao(this.linha, this.coluna)
-                   || Math.Abs(this.linha - pacman.linha1) + Math.Abs(this.coluna - pacman.coluna1) < 6);
+                  || (this.linha == pacman.linha1 && this.coluna == pacman.coluna1));
         }
 
         public void Desenhar()
