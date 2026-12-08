@@ -10,8 +10,7 @@ namespace Jogo
         {
             using (StreamWriter sw = new StreamWriter(arquivo))
             {
-                sw.WriteLine(jogador.Nome);
-                sw.WriteLine(jogador.Pontos);
+                sw.WriteLine(jogador.Nome + ";" + jogador.Pontos);
             }
 
         }
@@ -23,7 +22,8 @@ namespace Jogo
                 return null;
             }
 
-            string[] informacoes = File.ReadAllLines(arquivo);
+            string[] linhas = File.ReadAllLines(arquivo);
+            string[] informacoes = linhas[0].Split(';');
 
             string nome = informacoes[0];
             int pontos = int.Parse(informacoes[1]);
