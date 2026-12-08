@@ -26,13 +26,27 @@ namespace Jogo
             this.totalLinhas = totalLinhas;
             this.totalColunas = totalColunas;
 
+            int distLinha;
+            int distColuna;
+
             do
             {
                 this.linha = r.Next(1, totalLinhas - 1);
                 this.coluna = r.Next(1, totalColunas - 1);
+
+                distLinha = this.linha - pacman.linha1;
+                if (distLinha < 0)
+                {
+                    distLinha = -distLinha;
+                }
+
+                distColuna = this.coluna - pacman.coluna1;
+                if (distColuna < 0)
+                {
+                    distColuna = -distColuna;
+                }
             }
-            while (l.VerificarColisao(this.linha, this.coluna)
-                  || (this.linha == pacman.linha1 && this.coluna == pacman.coluna1));
+            while (l.VerificarColisao(this.linha, this.coluna) || distLinha + distColuna < 8);
         }
 
         public void Desenhar()
