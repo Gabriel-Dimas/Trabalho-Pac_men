@@ -44,12 +44,10 @@ namespace Jogo
 
             // adicio nado: lista com os 3 fantasmas (curto, longo e imitador).
             // O construtor recebe o tamanho do labirinto (linha, coluna) e o pacman
-            List<Fantasma> fantasmas = new List<Fantasma>
-            {
-                new Fantasma(nu, 'F', ConsoleColor.Red, TipoFantasma.Curto, l1, linha, coluna, pacman),
-                new Fantasma(nu, 'F', ConsoleColor.Cyan, TipoFantasma.Longo, l1, linha, coluna, pacman),
-                new Fantasma(nu, 'F', ConsoleColor.Magenta, TipoFantasma.Imitador, l1, linha, coluna, pacman)
-            };
+            Fantasma[] fantasmas = new Fantasma[3];
+            fantasmas[0] = new Fantasma(nu, 'F', ConsoleColor.Red, TipoFantasma.Curto, l1, linha, coluna, pacman);
+            fantasmas[1] = new Fantasma(nu, 'F', ConsoleColor.Cyan, TipoFantasma.Longo, l1, linha, coluna, pacman);
+            fantasmas[2] = new Fantasma(nu, 'F', ConsoleColor.Magenta, TipoFantasma.Imitador, l1, linha, coluna, pacman);
 
             ConsoleKey direcao = ConsoleKey.RightArrow;
 
